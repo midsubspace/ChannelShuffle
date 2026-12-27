@@ -1,3 +1,19 @@
-# ChannelShuffle
+## Build 4 Experimental (0.1.0.4)
 
-Experimental YouTube random queue Firefox extension.
+Automatic advancement defaults on; stop/repeat/reshuffle settings persist. Attempts YouTube internal player loadVideoById through Firefox wrappedJSObject, preserving existing fullscreen and playback settings where possible. If internal switching fails while fullscreen, stops rather than intentionally reloading. Outside fullscreen normal navigation is fallback. Visible player errors can skip forward after five seconds. Internal player API, ad detection, URL synchronization and end-of-queue behavior require live testing; no guarantee of fullscreen preservation.
+
+Build 2 update: manifest version 0.1.0.2; Mozilla data collection declaration added. Signing and live testing pending.
+
+# ChannelShuffle 0.1.0 Build 1 (Experimental)
+
+## Install temporarily
+Extract ZIP, open Firefox `about:debugging#/runtime/this-firefox`, click Load Temporary Add-on, select manifest.json. Temporary installation is removed when Firefox restarts. Persistent installation requires Mozilla signing on standard Firefox.
+
+## Use
+Open a YouTube channel's Videos tab, click ChannelShuffle in the bottom right, set filters, click Shuffle channel. Discovery scrolls for up to 60 iterations, stopping after four without new results. Queue playback uses regular watch URLs and a queue token. Resume restores the saved queue position, not video timestamp. Shorts and streams can be discovered on their respective tabs, not automatically across tabs. Watch progress is a visible-page heuristic, not account history. Unknown durations are excluded when a duration filter is active. No account playlists, external service, API key or fees.
+
+## Limitations
+Experimental DOM selectors and automatic advance are not live-tested. YouTube autoplay may compete with queue playback, especially at the final item. Browser autoplay policy may require manual play. Discovery is bounded and not guaranteed exhaustive. Queue is shared across tabs; use one playback tab. Live/premiere detection is heuristic. No cancellation during discovery. Queue persists locally until cleared or replaced.
+
+## Validation
+JavaScript syntax and manifest JSON checked; live Firefox/YouTube behavior remains unverified.

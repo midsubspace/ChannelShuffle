@@ -1,11 +1,8 @@
-# ChannelShuffle AI development handoff
+## Build 4 Experimental (0.1.0.4)
 
-Repo: midsubspace/ChannelShuffle. Firefox Manifest V3. v0.1.0.3 Build 3 EXPERIMENTAL.
+Automatic advancement defaults on; stop/repeat/reshuffle settings persist. Attempts YouTube internal player loadVideoById through Firefox wrappedJSObject, preserving existing fullscreen and playback settings where possible. If internal switching fails while fullscreen, stops rather than intentionally reloading. Outside fullscreen normal navigation is fallback. Visible player errors can skip forward after five seconds. Internal player API, ad detection, URL synchronization and end-of-queue behavior require live testing; no guarantee of fullscreen preservation.
 
-Stable Firefox add-on ID is `channelshuffle@local.example`: NEVER change for AMO updates. Mozilla requires `browser_specific_settings.gecko.data_collection_permissions.required=["none"]`. Runtime is free, dependency-free, local-storage-based.
+Build 2 update: manifest version 0.1.0.2; Mozilla data collection declaration added. Signing and live testing pending.
 
-Files: `content.js` handles channel scanning, shuffle, queue state and navigation. `style.css` styles the injected panel. `icons/` contains three branded PNGs. `tools/validate.mjs` checks JS syntax and manifest; `tools/package.mjs` makes unsigned ZIP with icons. `.github/workflows/validate.yml` tests/packages on push. `sign-unlisted.yml` manually submits to Mozilla using repository secrets AMO_JWT_ISSUER and AMO_JWT_SECRET. Never expose credentials or claim signing completed without evidence.
-
-Issues: real YouTube DOM and playback not fully verified; scanning is limited; watched-state, durations, Shorts and livestreams are heuristic; YouTube autoplay can override next/last video. Queue storage index is persistent but playback time is not. Single playback tab suggested.
-
-For each build: commit code, docs, changelog, handoff including experimental builds; verify CI and real behavior before stable status. Keep all resources free.
+# Development handoff
+Manifest V3 Firefox content script, no dependencies. content.js owns discovery, filtering, queue state and navigation; style.css scopes panel UI. Queue stored in browser.storage.local under channelShuffleQueue. The csq URL token restricts auto-advance to queue-owned pages. Preserve free/no-server architecture. Next priority: live Firefox testing and robust end-of-queue/autoplay handling. Do not claim stable or signed status until verified. Update changelog and build number for each release.

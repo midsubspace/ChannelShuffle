@@ -1,13 +1,12 @@
-# Changelog
+## Build 4 Experimental (0.1.0.4)
 
-## v0.1.0 Build 3 (Experimental)
-- Added branded red/charcoal shuffle icon assets at 48, 96 and 128px.
-- Added source repository with GitHub Actions validation/packaging and opt-in manual Mozilla unlisted signing workflow.
-- Updated version to 0.1.0.3 with Firefox add-on ID and no-data declaration preserved.
-- No intentional playback feature changes. Mozilla approval, automatic signing and full live Firefox behavior remain unverified.
+Automatic advancement defaults on; stop/repeat/reshuffle settings persist. Attempts YouTube internal player loadVideoById through Firefox wrappedJSObject, preserving existing fullscreen and playback settings where possible. If internal switching fails while fullscreen, stops rather than intentionally reloading. Outside fullscreen normal navigation is fallback. Visible player errors can skip forward after five seconds. Internal player API, ad detection, URL synchronization and end-of-queue behavior require live testing; no guarantee of fullscreen preservation.
 
 ## v0.1.0 Build 2 (Experimental)
-- Fixed Mozilla required data-collection declaration.
+- Add mandatory Mozilla no-data-collection declaration.
+- Set manifest version to 0.1.0.2.
+- No playback code changes.
 
-## v0.1.0 Build 1 (Experimental)
-- Initial channel discovery and randomized temporary playback queues.
+# Changelog
+## 0.1.0 Build 1 — Experimental
+Initial channel discovery, random queue, visible-video filters, persistent queue, manual controls and experimental automatic advance.
