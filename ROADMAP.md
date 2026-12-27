@@ -1,6 +1,10 @@
+## Build 7 Experimental (0.1.0.7)
+
+Normal-mode queue advancement now uses a real watch-page navigation to refresh YouTube metadata. Fullscreen retains Build 6 player switching; on exit, the current watch page is reloaded at the current timestamp, with playback preferences restored on a best-effort basis. A brief interruption is expected on exit. Fullscreen page metadata may remain stale until exit. Live testing pending.
+
 ## Build 6 Experimental (0.1.0.6)
 
-Fix attempt for automatic advancement stuck at first video. Adds tab-scoped queue token, player ID verification, direct ended listener and 500 ms watchdog, bounded internal player retries and console diagnostics. Existing queues may require Resume once. Fullscreen fallback stops and retries rather than reloading; normal mode can navigate. Live Firefox verification pending.
+Fix attempt for automatic advancement stuck at first video. Adds tab-scoped queue token, player ID verification, direct ended listener and 500 ms watchdog, bounded internal player retries and console diagnostics. Existing queues may require Resume once. Fullscreen fallback stops and retries rather than reloading; normal mode can navigate. User confirmed automatic advancement, fullscreen preservation and updated chapters; surrounding page metadata remained stale.
 
 ## Build 4 Experimental (0.1.0.4)
 
