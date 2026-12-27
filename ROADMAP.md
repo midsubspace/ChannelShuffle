@@ -1,3 +1,3 @@
-# ChannelShuffle roadmap
+# Roadmap
 
-Experimental Mozilla signing and browser validation remain pending.
+Live tests pending.
