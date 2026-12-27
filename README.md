@@ -8,6 +8,20 @@ Shuffle videos from your favorite YouTube channels into temporary randomized pla
 
 Free, experimental, and local-first. No external API keys or accounts required.
 
+## Screenshots
+
+![ChannelShuffle on a YouTube channel page](docs/screenshots/channel-shuffle.webp)
+
+*Start shuffling videos from a YouTube channel using ChannelShuffle.*
+
+![ChannelShuffle queue filters and playback controls](docs/screenshots/queue-controls.webp)
+
+*Set queue size and filters, enable automatic advancement, hide the controls in fullscreen, and manage playback.*
+
+![ChannelShuffle randomized queue scrolled to later videos](docs/screenshots/queue-list.webp)
+
+*Browse the randomized playback queue, including later videos, without leaving the control panel.*
+
 ## Build 7 Experimental (0.1.0.7)
 
 Normal-mode queue advancement now uses a real watch-page navigation to refresh YouTube metadata. Fullscreen retains Build 6 player switching; on exit, the current watch page is reloaded at the current timestamp, with playback preferences restored on a best-effort basis. A brief interruption is expected on exit. Fullscreen page metadata may remain stale until exit. User confirmed the Build 7 synchronization fix works. Broader testing remains pending.
