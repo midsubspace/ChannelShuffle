@@ -1,0 +1,31 @@
+name: Mozilla unlisted signing (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/validate.mjs
+      - name: Check Mozilla credentials
+        env:
+          ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          test -n "$ISSUER" || { echo 'Missing AMO_JWT_ISSUER'; exit 1; }
+          test -n "$SECRET" || { echo 'Missing AMO_JWT_SECRET'; exit 1; }
+      - name: Sign unlisted extension
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: npx --yes web-ext@8 sign --source-dir . --artifacts-dir signed --channel unlisted --ignore-files '.github/**' 'tools/**' 'dist/**' README.md ROADMAP.md CHANGELOG.md AI_HANDOFF.md LICENSE .gitignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: channelshuffle-signed-xpi
+          path: signed/*.xpi
+          if-no-files-found: error
