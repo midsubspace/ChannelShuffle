@@ -1,14 +1,13 @@
 # Changelog
 
 ## v0.1.0 Build 3 (Experimental)
-- Set extension version to 0.1.0.3.
-- Introduce source repository and GitHub Actions validation/packaging workflows.
-- No changes to video discovery or playback behavior from Build 2.
-- Mozilla signing and live-browser verification remain pending.
+- Added branded red/charcoal shuffle icon assets at 48, 96 and 128px.
+- Added source repository with GitHub Actions validation/packaging and opt-in manual Mozilla unlisted signing workflow.
+- Updated version to 0.1.0.3 with Firefox add-on ID and no-data declaration preserved.
+- No intentional playback feature changes. Mozilla approval, automatic signing and full live Firefox behavior remain unverified.
 
 ## v0.1.0 Build 2 (Experimental)
-- Add mandatory Mozilla no-data-collection declaration.
-- Set manifest version to 0.1.0.2.
+- Fixed Mozilla required data-collection declaration.
 
 ## v0.1.0 Build 1 (Experimental)
-- Initial random channel queues, filters, saved queue and playback controls.
+- Initial channel discovery and randomized temporary playback queues.
