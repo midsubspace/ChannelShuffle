@@ -1,3 +1,7 @@
+## Build 6 Experimental (0.1.0.6)
+
+Fix attempt for automatic advancement stuck at first video. Adds tab-scoped queue token, player ID verification, direct ended listener and 500 ms watchdog, bounded internal player retries and console diagnostics. Existing queues may require Resume once. Fullscreen fallback stops and retries rather than reloading; normal mode can navigate. Live Firefox verification pending.
+
 ## Build 4 Experimental (0.1.0.4)
 
 Build 5 Experimental (0.1.0.5): Added persistent Hide ChannelShuffle in fullscreen setting, enabled by default. Hides the entire interface without changing playback logic; restores it on exit. Live Firefox testing pending.
