@@ -1,5 +1,8 @@
 ## Build 4 Experimental (0.1.0.4)
 
+Build 5 Experimental (0.1.0.5): Added persistent Hide ChannelShuffle in fullscreen setting, enabled by default. Hides the entire interface without changing playback logic; restores it on exit. Live Firefox testing pending.
+
+
 Automatic advancement defaults on; stop/repeat/reshuffle settings persist. Attempts YouTube internal player loadVideoById through Firefox wrappedJSObject, preserving existing fullscreen and playback settings where possible. If internal switching fails while fullscreen, stops rather than intentionally reloading. Outside fullscreen normal navigation is fallback. Visible player errors can skip forward after five seconds. Internal player API, ad detection, URL synchronization and end-of-queue behavior require live testing; no guarantee of fullscreen preservation.
 
 Build 2 update: manifest version 0.1.0.2; Mozilla data collection declaration added. Signing and live testing pending.
